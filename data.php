@@ -1,5 +1,9 @@
 <?php
+
+session_start();
 require_once "koneksi.php";
+require_once "auth.php";
+
 
 $sql = "SELECT * FROM anggota ORDER BY id ASC";
 $hasil = mysqli_query($koneksi, $sql);
@@ -20,6 +24,12 @@ echo "<br>". "Jumlah Data : " . $jumlah . "<br>";
 
     <H3>Data Anggota Perpustakaan</H3> 
     <a href="dashboard.php">Kembali ke Dashboard</a>
+    <br><br>
+
+    <form action="logout.php" method="POST" style="display: inline;"
+    onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
     <table border="1">
         <tr>
             <th>No</th>
@@ -49,7 +59,7 @@ echo "<br>". "Jumlah Data : " . $jumlah . "<br>";
                 </form>
             </td>
         </tr>
-    <?php } ?>
+        <?php } ?>
     </table>
    
 </body>
